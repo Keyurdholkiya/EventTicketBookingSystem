@@ -52,7 +52,7 @@ EventTicketBookingSystem/
 ├── public/
 │   ├── css/
 │   ├── js/
-│   └── images/
+│  
 │
 ├── views/
 │   ├── login.ejs
@@ -60,7 +60,7 @@ EventTicketBookingSystem/
 │   ├── home.ejs
 │   ├── events.ejs
 │   ├── event_info.ejs
-│   └── booked.ejs
+│   
 │
 ├── app.js
 ├── package.json
