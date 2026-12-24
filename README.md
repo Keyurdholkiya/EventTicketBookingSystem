@@ -121,7 +121,7 @@ The application supports different music and concert categories, including Rock,
 
 - Secure user authentication
 - User dashboard
-- Cancel concert bookings
+- consert list
 - Real-time seat availability
 
 ## 👨‍💻 Author
