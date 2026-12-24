@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        <%= event.name %> | EventHub
+    </title>
+
+    <link rel="stylesheet" href="../css/event-info.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">Keyur</a>
+
+        <a href="http://localhost:3000/home" class="back-link">← Back to Events</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- Event Image -->
+        <div class="event-banner">
+            <img src="<%= photo %>" alt="<%= event.name %>">
+
+            <span class="category-badge">
+                <%= event.category %>
+            </span>
+        </div>
+
+        <!-- Event Information -->
+        <section class="event-content">
+
+            <div class="event-main">
+
+                <p class="subtitle">EVENT DETAILS</p>
+
+                <h1>
+                    <%= event.name %>
+                </h1>
+
+                <p class="description">
+                    <%= event.description %>
+                </p>
+
+                <div class="divider"></div>
+
+                <h2>Event Information</h2>
+
+                <div class="info-grid">
+
+                    <div class="info-card">
+                        <span class="info-icon">📅</span>
+                        <div>
+                            <p>Date</p>
+                            <h3>
+                                <%= new Date(event.date).toLocaleDateString('en-IN', { day: 'numeric' , month: 'long' ,
+                                    year: 'numeric' }) %>
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-icon">⏰</span>
+                        <div>
+                            <p>Time</p>
+                            <h3>
+                                <%= event.time %>
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-icon">📍</span>
+                        <div>
+                            <p>Location</p>
+                            <h3>
+                                <%= event.location %>
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-icon">🎟️</span>
+                        <div>
+                            <p>Available Seats</p>
+                            <h3>
+                                <%= event.seats - event.bookedSeats %>
+                            </h3>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Booking Card -->
+            <aside class="booking-card">
+
+                <p class="booking-label">TICKET PRICE</p>
+
+                <h2>₹<%= event.ticketPrice %>
+                </h2>
+
+                <p class="per-ticket">Per Person</p>
+
+                <div class="booking-divider"></div>
+
+                <div class="booking-detail">
+                    <span>Total Seats</span>
+                    <strong>
+                        <%= event.seats %>
+                    </strong>
+                </div>
+
+                <div class="booking-detail">
+                    <span>Booked Seats</span>
+                    <strong>
+                        <%= event.bookedSeats %>
+                    </strong>
+                </div>
+
+                <div class="booking-detail">
+                    <span>Available Seats</span>
+                    <strong class="available">
+                        <%= event.seats - event.bookedSeats %>
+                    </strong>
+                </div>
+
+                <form action="/book-ticket" method="POST">
+
+                    <input type="hidden" name="eventId" value="<%= event._id %>">
+
+                    <label for="quantity">Number of Tickets</label>
+
+                    <input type="number" id="quantity" name="quantity" min="1"
+                        max="<%= event.seats - event.bookedSeats %>" value="1" required <%=event.seats -
+                        event.bookedSeats <=0 ? 'disabled' : '' %>
+                    >
+
+                    <button type="submit" class="book-btn" <%=event.seats - event.bookedSeats <=0 ? 'disabled' : '' %>
+                        >
+                        <%= event.seats - event.bookedSeats <=0 ? 'Sold Out' : 'Book Tickets →' %>
+                    </button>
+
+                </form>
+
+                <p class="secure-text">🔒 Secure Ticket Booking</p>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/event_info.js"></script>
+
+</body>
+
+</html>

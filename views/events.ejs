@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event</title>
+    <link rel="stylesheet" href="../css/create-event.css">
+</head>
+<body>
+
+    <div class="page-container">
+
+        <div class="form-header">
+            <a href="home" class="back-link">← Back to Home</a>
+            <span class="header-tag">EVENT MANAGEMENT</span>
+            <h1>Create Your Event</h1>
+            <p>Fill in the details below to publish your event.</p>
+        </div>
+
+        <div class="form-card">
+
+            <form action="/create-event" method="POST">
+
+
+                <div class="section-title">
+                    <span>01</span>
+                    <div>
+                        <h2>Basic Information</h2>
+                        <p>Tell us about your event.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventName">Event Name *</label>
+                    <input type="text" id="eventName" name="eventName"
+                        placeholder="e.g. Music Festival 2027" required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="category">Event Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Music">Rock</option>
+                            <option value="Technology">EDM</option>
+                            <option value="Sports">Bollywood</option>
+                            <option value="Business">Classical</option>
+                            <option value="Education">Jazz</option>
+                            <option value="Entertainment">Punjabi</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Event Description *</label>
+                    <textarea id="description" name="description"
+                        rows="4" placeholder="Describe your event..."
+                        required></textarea>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="section-title">
+                    <span>02</span>
+                    <div>
+                        <h2>Date & Location</h2>
+                        <p>When and where will it happen?</p>
+                    </div>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="eventDate">Event Date *</label>
+                        <input type="date" id="eventDate"
+                            name="eventDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventTime">Event Time *</label>
+                        <input type="time" id="eventTime"
+                            name="eventTime" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Event Location *</label>
+                    <input type="text" id="location" name="location"
+                        placeholder="e.g. Ahmedabad, Gujarat" required>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="section-title">
+                    <span>03</span>
+                    <div>
+                        <h2>Booking Details</h2>
+                        <p>Set the available seats for your event.</p>
+                    </div>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="totalSeats">Total Seats Available *</label>
+                        <input type="number" id="totalSeats"
+                            name="totalSeats" min="1"
+                            placeholder="e.g. 500" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ticketPrice">Ticket Price (₹) *</label>
+                        <input type="number" id="ticketPrice"
+                            name="ticketPrice" min="0"
+                            placeholder="e.g. 499" required>
+                    </div>
+
+                </div>
+
+                <div class="form-footer">
+                    <p>Fields marked with * are required.</p>
+
+                    <div class="form-actions">
+                        <button type="reset" class="cancel-btn">
+                            Clear Form
+                        </button>
+
+                        <button type="submit" class="submit-btn">
+                            Create Event →
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+
+        <p class="footer-text">© 2026 EventHub. All rights reserved.</p>
+
+    </div>
+
+</body>
+</html>
